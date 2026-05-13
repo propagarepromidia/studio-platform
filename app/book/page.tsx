@@ -15,6 +15,8 @@ async function getServices() {
   }
 }
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Agendar Gravação — Propagare PRO Mídia",
 };

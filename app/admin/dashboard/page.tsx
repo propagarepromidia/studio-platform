@@ -103,7 +103,8 @@ async function getDashboardData() {
   };
 }
 
-export const metadata = { title: "Dashboard Admin" };
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Dashboard Admin — Propagare PRO Mídia" };
 
 export default async function AdminDashboardPage({
   searchParams,

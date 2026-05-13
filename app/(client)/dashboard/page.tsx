@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { ClientDashboard } from "@/components/client/ClientDashboard";
 import { redirect } from "next/navigation";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Minha Conta — Propagare PRO Mídia" };
 
 export default async function ClientDashboardPage() {
