@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
   switch (event.type) {
     case "checkout.session.completed": {
-      const session = event.data.object as Stripe.CheckoutSession;
+      const session = event.data.object as Stripe.Checkout.Session;
       const { bookingId, customerId } = session.metadata!;
 
       if (!bookingId) break;
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
     }
 
     case "checkout.session.expired": {
-      const session = event.data.object as Stripe.CheckoutSession;
+      const session = event.data.object as Stripe.Checkout.Session;
       const { bookingId } = session.metadata ?? {};
       if (bookingId) {
         await prisma.booking.update({
