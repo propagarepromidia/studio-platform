@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  CLIENT
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  PARTIAL
+}
+
+model User {
+  id            String    @id @default(cuid())
+  supabaseId    String    @unique @map("supabase_id")
+  email         String    @unique
+  name          String
+  phone         String?
+  avatar        String?
+  role          Role      @default(CLIENT)
+  passwordHash  String?   @map("password_hash")
+  company       String?
+  instagram     String?
+  bio           String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  bookings      Booking[]
+  payments      Payment[]
+  files         File[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Service {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  description   String
+  longDescription String? @map("long_description")
+  duration      Int       // in minutes
+  price         Float
+  currency      String    @default("BRL")
+  maxGuests     Int       @default(4) @map("max_guests")
+  isActive      Boolean   @default(true) @map("is_active")
+  isFeatured    Boolean   @default(false) @map("is_featured")
+  category      String    @default("podcast")
+  thumbnail     String?
+  features      String[]
+  includes      String[]
+  order         Int       @default(0)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  bookings      Booking[]
+  addons        ServiceAddon[]
+
+  @@map("services")
+}
+
+model ServiceAddon {
+  id          String    @id @default(cuid())
+  serviceId   String    @map("service_id")
+  name        String
+  description String?
+  price       Float
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  service     Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  bookingAddons BookingAddon[]
+
+  @@map("service_addons")
+}
+
+model Availability {
+  id          String    @id @default(cuid())
+  dayOfWeek   Int       @map("day_of_week") // 0=Sun, 6=Sat
+  startTime   String    @map("start_time")  // "09:00"
+  endTime     String    @map("end_time")    // "18:00"
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("availability")
+}
+
+model BlockedDate {
+  id          String    @id @default(cuid())
+  date        DateTime
+  reason      String?
+  startTime   String?   @map("start_time") // null = full day
+  endTime     String?   @map("end_time")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("blocked_dates")
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  userId          String        @map("user_id")
+  serviceId       String        @map("service_id")
+  date            DateTime
+  startTime       String        @map("start_time")
+  endTime         String        @map("end_time")
+  duration        Int           // in minutes
+  guests          Int           @default(1)
+  notes           String?
+  internalNotes   String?       @map("internal_notes")
+  status          BookingStatus @default(PENDING)
+  totalPrice      Float         @map("total_price")
+  couponCode      String?       @map("coupon_code")
+  discount        Float         @default(0)
+  finalPrice      Float         @map("final_price")
+  stripeSessionId String?       @map("stripe_session_id")
+  cancelledAt     DateTime?     @map("cancelled_at")
+  cancelReason    String?       @map("cancel_reason")
+  confirmedAt     DateTime?     @map("confirmed_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  user            User          @relation(fields: [userId], references: [id])
+  service         Service       @relation(fields: [serviceId], references: [id])
+  payment         Payment?
+  addons          BookingAddon[]
+  files           File[]
+  notifications   Notification[]
+
+  @@map("bookings")
+}
+
+model BookingAddon {
+  id          String      @id @default(cuid())
+  bookingId   String      @map("booking_id")
+  addonId     String      @map("addon_id")
+  price       Float
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  booking     Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  addon       ServiceAddon @relation(fields: [addonId], references: [id])
+
+  @@map("booking_addons")
+}
+
+model Payment {
+  id                  String        @id @default(cuid())
+  bookingId           String        @unique @map("booking_id")
+  userId              String        @map("user_id")
+  stripePaymentId     String?       @unique @map("stripe_payment_id")
+  stripeSessionId     String?       @unique @map("stripe_session_id")
+  amount              Float
+  currency            String        @default("BRL")
+  status              PaymentStatus @default(PENDING)
+  method              String?       // card, pix, etc
+  receiptUrl          String?       @map("receipt_url")
+  paidAt              DateTime?     @map("paid_at")
+  refundedAt          DateTime?     @map("refunded_at")
+  refundAmount        Float?        @map("refund_amount")
+  metadata            Json?
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  booking             Booking       @relation(fields: [bookingId], references: [id])
+  user                User          @relation(fields: [userId], references: [id])
+
+  @@map("payments")
+}
+
+model Coupon {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  description     String?
+  discountType    String    @map("discount_type") // percent | fixed
+  discountValue   Float     @map("discount_value")
+  maxUses         Int?      @map("max_uses")
+  usedCount       Int       @default(0) @map("used_count")
+  expiresAt       DateTime? @map("expires_at")
+  isActive        Boolean   @default(true) @map("is_active")
+  minimumAmount   Float?    @map("minimum_amount")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@map("coupons")
+}
+
+model Testimonial {
+  id          String    @id @default(cuid())
+  name        String
+  role        String
+  company     String?
+  avatar      String?
+  content     String
+  rating      Int       @default(5)
+  isActive    Boolean   @default(true) @map("is_active")
+  isFeatured  Boolean   @default(false) @map("is_featured")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("testimonials")
+}
+
+model File {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  bookingId   String?   @map("booking_id")
+  name        String
+  url         String
+  size        Int
+  mimeType    String    @map("mime_type")
+  bucket      String
+  path        String
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user        User      @relation(fields: [userId], references: [id])
+  booking     Booking?  @relation(fields: [bookingId], references: [id])
+
+  @@map("files")
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  bookingId   String?   @map("booking_id")
+  type        String
+  title       String
+  message     String
+  isRead      Boolean   @default(false) @map("is_read")
+  metadata    Json?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user        User      @relation(fields: [userId], references: [id])
+  booking     Booking?  @relation(fields: [bookingId], references: [id])
+
+  @@map("notifications")
+}
+
+model GoogleCalendarToken {
+  id            String    @id @default(cuid())
+  userId        String    @unique @map("user_id")
+  accessToken   String    @map("access_token")
+  refreshToken  String    @map("refresh_token")
+  expiryDate    BigInt    @map("expiry_date")
+  calendarId    String    @default("primary") @map("calendar_id")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("google_calendar_tokens")
+}
+
+model StudioSettings {
+  id              String    @id @default(cuid())
+  key             String    @unique
+  value           String
+  description     String?
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("studio_settings")
+}
