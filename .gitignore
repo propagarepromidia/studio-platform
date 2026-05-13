@@ -30,7 +30,10 @@ desktop.ini
 
 # Logs
 *.log
+*.err
 npm-debug.log*
+dev.log
+dev.err
 
 # Editor
 .vscode/settings.json
