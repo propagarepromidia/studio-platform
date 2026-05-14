@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       { hostname: "avatars.githubusercontent.com" },
       { hostname: "studio.propagarepromidia.com.br" },
       { hostname: "propagarepromidia.com.br" },
+      { hostname: "cdn.gamma.app" },
+      { hostname: "imgproxy.gamma.app" },
     ],
   },
   experimental: {
