@@ -2,13 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
 import { Mic, Camera, Volume2, Monitor, Lightbulb, Wifi } from "lucide-react";
-
-const STUDIO_IMG_1 =
-  "https://studio.propagarepromidia.com.br/wp-content/uploads/2026/01/WhatsApp-Image-2025-10-15-at-16.22.31-1024x576.jpeg";
-const STUDIO_IMG_2 =
-  "https://studio.propagarepromidia.com.br/wp-content/uploads/2026/01/WhatsApp-Image-2025-10-15-at-16.18.32-1024x576.jpeg";
 
 const features = [
   {
@@ -74,45 +68,26 @@ export function StudioSection() {
           </p>
         </motion.div>
 
-        {/* Studio Photos */}
+        {/* Studio visual placeholder */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="grid md:grid-cols-2 gap-4 mb-16"
         >
-          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/[0.06] group">
-            <Image
-              src={STUDIO_IMG_1}
-              alt="Estúdio Propagare PRO Mídia — ambiente de gravação"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-studio-darker/60 to-transparent" />
-
-            {/* Live badge */}
-            <div className="absolute top-4 left-4 glass-strong rounded-xl px-3 py-2 border border-white/[0.08]">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-xs font-semibold text-white">Ambiente de Gravação</span>
-              </div>
+          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/[0.06] bg-studio-surface/40 flex items-center justify-center">
+            <div className="text-center">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse inline-block mb-3" />
+              <p className="text-xs font-semibold text-white/60">Ambiente de Gravação</p>
+              <p className="text-xs text-white/30 mt-1">Propagare PRO Mídia</p>
             </div>
           </div>
 
-          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/[0.06] group">
-            <Image
-              src={STUDIO_IMG_2}
-              alt="Estúdio Propagare PRO Mídia — setup de câmeras"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-studio-darker/60 to-transparent" />
-
-            <div className="absolute top-4 left-4 glass-strong rounded-xl px-3 py-2 border border-white/[0.08]">
-              <div className="flex items-center gap-2">
-                <Camera className="w-3.5 h-3.5 text-brand-400" />
-                <span className="text-xs font-semibold text-white">3 Câmeras 4K</span>
-              </div>
+          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/[0.06] bg-studio-surface/40 flex items-center justify-center">
+            <div className="text-center">
+              <Camera className="w-8 h-8 text-brand-400 mx-auto mb-3" />
+              <p className="text-xs font-semibold text-white/60">3 Câmeras 4K</p>
+              <p className="text-xs text-white/30 mt-1">Setup profissional</p>
             </div>
           </div>
         </motion.div>

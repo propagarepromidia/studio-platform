@@ -2,20 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
-import { Star, MessageCircle, Play, Users, Video, Award } from "lucide-react";
-
-// Feedback real de cliente (screenshot do Instagram)
-const FEEDBACK_IMG =
-  "https://studio.propagarepromidia.com.br/wp-content/uploads/2026/01/Post-do-instagram-feedback-de-cliente-sobre-dedetizacao-moderno-verde-1.png";
-
-// Amostras de trabalhos realizados (conteúdo produzido para clientes)
-const WORK_SAMPLES = [
-  "https://propagarepromidia.com.br/wp-content/uploads/2025/12/Retrato-instagram-seguranca-eletronica-simples-branco-e-azul-819x1024.png",
-  "https://propagarepromidia.com.br/wp-content/uploads/2025/12/Retrato-instagram-seguranca-eletronica-simples-branco-e-azul-1-819x1024.png",
-  "https://propagarepromidia.com.br/wp-content/uploads/2025/12/Retrato-instagram-seguranca-eletronica-simples-branco-e-azul-8-819x1024.png",
-  "https://propagarepromidia.com.br/wp-content/uploads/2025/12/Retrato-instagram-seguranca-eletronica-simples-branco-e-azul-3-819x1024.png",
-];
+import { Star, MessageCircle, Users, Video, Award } from "lucide-react";
 
 // YouTube video ID
 const YOUTUBE_ID = "1a91VzNlqqo";
@@ -159,72 +146,23 @@ export function TestimonialsSection() {
           </p>
         </motion.div>
 
-        {/* Amostras de trabalhos realizados */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.25 }}
-          className="mb-16"
-        >
-          <p className="text-center text-sm text-white/40 mb-6 uppercase tracking-widest font-semibold">
-            Conteúdo produzido para clientes
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {WORK_SAMPLES.map((src, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: 0.28 + i * 0.07 }}
-                className="relative rounded-xl overflow-hidden border border-white/[0.06] group aspect-[3/4]"
-              >
-                <Image
-                  src={src}
-                  alt={`Conteúdo produzido pela Propagare PRO Mídia — exemplo ${i + 1}`}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Feedback real de cliente (screenshot) */}
+        {/* Avaliação média */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.3 }}
-          className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16"
+          className="flex flex-col items-center gap-4 mb-16"
         >
-          <div>
-            <p className="text-sm text-white/40 mb-4 uppercase tracking-widest font-semibold text-center md:text-left">
-              Feedback real de cliente
-            </p>
-            <div className="relative max-w-xs w-full rounded-2xl overflow-hidden border border-white/[0.06] shadow-card">
-              <Image
-                src={FEEDBACK_IMG}
-                alt="Feedback real de cliente — Propagare PRO Mídia"
-                width={400}
-                height={400}
-                className="w-full h-auto object-contain"
-              />
-            </div>
+          <div className="flex items-center gap-1">
+            {[1,2,3,4,5].map(i => (
+              <Star key={i} className="w-6 h-6 fill-gold-500 text-gold-500" />
+            ))}
           </div>
-
-          {/* Estrelas e nota */}
-          <div className="text-center md:text-left">
-            <div className="flex items-center gap-1 justify-center md:justify-start mb-3">
-              {[1,2,3,4,5].map(i => (
-                <Star key={i} className="w-6 h-6 fill-gold-500 text-gold-500" />
-              ))}
-            </div>
-            <div className="text-5xl font-bold text-white mb-1">5.0</div>
-            <div className="text-white/40 text-sm mb-4">avaliação média dos clientes</div>
-            <div className="text-white/60 text-sm max-w-xs leading-relaxed">
-              "Quem grava com a Propagare, recomenda."
-              <br />— clientes reais, resultado real.
-            </div>
+          <div className="text-5xl font-bold text-white">5.0</div>
+          <div className="text-white/40 text-sm">avaliação média dos clientes</div>
+          <div className="text-white/60 text-sm max-w-xs text-center leading-relaxed">
+            "Quem grava com a Propagare, recomenda."
+            <br />— clientes reais, resultado real.
           </div>
         </motion.div>
 
