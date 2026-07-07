@@ -5,6 +5,7 @@ import { StudioSection } from "@/components/landing/StudioSection";
 import { EquipmentSection } from "@/components/landing/EquipmentSection";
 import { BenefitsSection } from "@/components/landing/BenefitsSection";
 import { CasesSection } from "@/components/landing/CasesSection";
+import { GallerySection } from "@/components/landing/GallerySection";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { PricingSection } from "@/components/landing/PricingSection";
 import { FAQSection } from "@/components/landing/FAQSection";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <EquipmentSection />
       <BenefitsSection />
       <CasesSection />
+      <GallerySection />
       <TestimonialsSection />
       <PricingSection />
       <FAQSection />
