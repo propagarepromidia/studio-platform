@@ -43,6 +43,15 @@ body {
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
+/* Hide scrollbar utility */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Scrollbar premium */
 ::-webkit-scrollbar {
   width: 4px;

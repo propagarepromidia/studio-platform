@@ -4,8 +4,16 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Star, MessageCircle, Users, Video, Award } from "lucide-react";
 
-// YouTube video ID
 const YOUTUBE_ID = "1a91VzNlqqo";
+
+const SHORTS = [
+  { id: "D60t4eSrwAk" },
+  { id: "ty4a89XDBaU" },
+  { id: "TTBAY_o_dNI" },
+  { id: "5180Cma5X_4" },
+  { id: "x6u-v5hBjt8" },
+  { id: "gyx7kAgQHCU" },
+];
 
 const testimonials = [
   {
@@ -143,6 +151,38 @@ export function TestimonialsSection() {
           </div>
           <p className="text-center text-xs text-white/25 mt-3">
             Propagare PRO Mídia — Rolândia, PR · Parceiro do Jornal Manchete do Povo
+          </p>
+        </motion.div>
+
+        {/* Depoimentos em vídeo — Shorts */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.25 }}
+          className="mb-16"
+        >
+          <p className="text-center text-sm text-white/40 mb-6 uppercase tracking-widest font-semibold">
+            Depoimentos em vídeo
+          </p>
+          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none -mx-6 px-6">
+            {SHORTS.map((s) => (
+              <div
+                key={s.id}
+                className="flex-none w-[200px] sm:w-[220px] snap-start rounded-2xl overflow-hidden border border-white/[0.08] bg-studio-surface/40"
+                style={{ aspectRatio: "9/16" }}
+              >
+                <iframe
+                  src={`https://www.youtube.com/embed/${s.id}?rel=0&modestbranding=1&playsinline=1`}
+                  title={`Depoimento cliente Propagare Estúdio`}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-white/20 mt-3">
+            Deslize para ver mais depoimentos →
           </p>
         </motion.div>
 
